@@ -1,16 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using VContainer;
+using VContainer.Unity;
 
-public class GameScope : MonoBehaviour
+public class GameScope : LifetimeScope
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private GameObject[] _patrolPoints;
+    [SerializeField] private BehaviourManager _enemy;
 
-    // Update is called once per frame
-    void Update()
+    protected override void Configure(IContainerBuilder builder)
     {
-        
+        builder.RegisterComponentInHierarchy<PlayerInput>();
+
+        builder.RegisterComponentInHierarchy<Spawner>();
+
+        builder.RegisterInstance(new PatrolPoints(_patrolPoints));
+
+        builder.RegisterFactory<BehaviourManager>(container => () => container.Instantiate(_enemy), Lifetime.Singleton);
     }
 }
