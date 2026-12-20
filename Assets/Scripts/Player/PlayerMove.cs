@@ -32,5 +32,10 @@ public class PlayerMove : MonoBehaviour, IMoveable
             rb.MoveRotation(Quaternion.Slerp(rb.rotation, target, _rotationSpeed * Time.deltaTime));
         } 
     }
-   
+
+    public void ModifySpeed(float modifier)
+    {
+        _movementSpeed += modifier;
+    }
+
 }
