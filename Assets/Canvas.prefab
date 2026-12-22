@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7399011539332841672}
   - component: {fileID: 4309794913833217730}
   - component: {fileID: 6909259026766721102}
-  - component: {fileID: 2280341418919443768}
-  - component: {fileID: 1916255414201544249}
+  - component: {fileID: 6258489600855661596}
+  - component: {fileID: 7586250495704104080}
   m_Layer: 5
   m_Name: InventoryGrid
   m_TagString: Untagged
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1539216273, guid: 3e3ca67e1f56d064a86dd3b888c980cf, type: 3}
+  m_Sprite: {fileID: -1309605780, guid: d1059d1e633c04e4a8b4eb10c448993d, type: 3}
   m_Type: 2
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -77,7 +77,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2280341418919443768
+--- !u!114 &6258489600855661596
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1105010406802755567}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5862b12cb9c6de741a4962e7fcc040bb, type: 3}
+  m_Script: {fileID: 11500000, guid: 365c238aad17a5b4fa9c85710c9bec05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryGrid
   _gridSizeWidth: 20
@@ -102,7 +102,7 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 2
+          m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -117,11 +117,11 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: -2
+          m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1916255414201544249
+--- !u!114 &7586250495704104080
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -130,10 +130,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1105010406802755567}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a613c8bb4e851e4c81b0b2970e58afa, type: 3}
+  m_Script: {fileID: 11500000, guid: 8e6929e48c75c62419f15be87cdb2296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridInteract
-  _selectedGrid: {fileID: 2280341418919443768}
+  _selectedGrid: {fileID: 6258489600855661596}
 --- !u!1 &2832416610946380424
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,8 +361,8 @@ GameObject:
   - component: {fileID: 8310624112513597228}
   - component: {fileID: 7196306701307435220}
   - component: {fileID: 7717379238753084311}
-  - component: {fileID: 7692789175917827211}
-  - component: {fileID: 8371840715562648399}
+  - component: {fileID: 7339351490019288667}
+  - component: {fileID: 391713453059565127}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -454,7 +454,7 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &7692789175917827211
+--- !u!114 &7339351490019288667
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -463,16 +463,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 4653680776427493503}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d938f76e2d37504c98b537743c64150, type: 3}
+  m_Script: {fileID: 11500000, guid: 98597aa708a8130439ca6f6d0086396a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  _items:
-  - {fileID: 11400000, guid: b0714ba81e1010d408417a2164be76a8, type: 2}
-  - {fileID: 11400000, guid: fcba071b24fe3ef4bad5e45833cc9b73, type: 2}
-  - {fileID: 11400000, guid: 3d79581237f700946a711f2e34bd4d77, type: 2}
-  _itemPrefab: {fileID: 2870061961403234582, guid: e3dfeff4d0342ed4b9955130ffc32e95, type: 3}
-  _uiPanelTransform: {fileID: 7399011539332841672}
---- !u!114 &8371840715562648399
+  _items: []
+  _itemPrefab: {fileID: 0}
+  _uiPanelTransform: {fileID: 0}
+--- !u!114 &391713453059565127
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -481,10 +478,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4653680776427493503}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d3977c826f7d584397e8a74fa4db537, type: 3}
+  m_Script: {fileID: 11500000, guid: 88c85dc5a50807840b1fada537514810, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryHighllight
-  highlight: {fileID: 6030136626656666170}
+  highlight: {fileID: 0}
 --- !u!1 &5387590910615503230
 GameObject:
   m_ObjectHideFlags: 0

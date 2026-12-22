@@ -8,7 +8,7 @@ public abstract class EnemyBehaviour: MonoBehaviour, IBehaviour
     [SerializeField] protected NavMeshAgent agent;
     [SerializeField] protected Transform _player;
     [SerializeField] protected float _radius;
-    [SerializeField] protected Animator animator;
+    //[SerializeField] protected Animator animator;
     
     protected BehaviourManager behaviourManager;
     

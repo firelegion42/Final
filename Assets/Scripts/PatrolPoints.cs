@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PatrolPoints : MonoBehaviour
+public class PatrolPoints
 {
    public GameObject[] Points { get; }
     

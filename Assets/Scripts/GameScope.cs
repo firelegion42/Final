@@ -10,6 +10,9 @@ public class GameScope : LifetimeScope
 
     protected override void Configure(IContainerBuilder builder)
     {
+        builder.RegisterComponentInHierarchy<InventoryGrid>();
+        builder.RegisterComponentInHierarchy<InventoryManager>();
+
         builder.RegisterComponentInHierarchy<PlayerInput>();
 
         builder.RegisterComponentInHierarchy<Spawner>();
