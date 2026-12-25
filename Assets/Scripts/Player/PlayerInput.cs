@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem; 
+using UnityEngine.InputSystem;
 
 public class Controller : GlobalControler
 {
@@ -23,6 +23,15 @@ public class Controller : GlobalControler
         {
             attack.Attack();
 
+        }
+    }
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+
+        if (context.performed)
+        {
+            interact.Interact();
         }
     }
 }

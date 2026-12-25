@@ -5,6 +5,7 @@ public abstract class GlobalControler : MonoBehaviour
     protected IJumpable jump;
     protected IMoveable move;
     protected IAttack attack;
+    protected IInteractable interact;
 
     protected virtual void Awake()
     {
@@ -20,6 +21,10 @@ public abstract class GlobalControler : MonoBehaviour
         if (TryGetComponent<IAttack>(out var attackComponent))
         {
             attack = attackComponent;
+        }
+        if (TryGetComponent<IInteractable>(out var interactableComponent))
+        {
+            interact = interactableComponent;
         }
     }
 }
