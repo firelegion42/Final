@@ -48,17 +48,17 @@ public class PatrolBehaviour : EnemyBehaviour
 
         float distance = Vector3.Distance(transform.position, bestTarget.position);
 
-        //if(distance <= distanceToTarget)
-        //{
-        //    animator.SetFloat ("CurrentState", LookAround, Walk, Time.deltaTime);
-        //    Debug.Log(animator.GetFloat("CurrentState"));
-        //}
-        //else
-        //{
-        //    animator.SetFloat("CurrentState", Walk);
-        //    Debug.Log(animator.GetFloat("CurrentState"));
-        //}
-        
+        if (distance <= distanceToTarget)
+        {
+            animator.SetFloat("CurrentState", LookAround, Walk, Time.deltaTime);
+            Debug.Log(animator.GetFloat("CurrentState"));
+        }
+        else
+        {
+            animator.SetFloat("CurrentState", Walk);
+            Debug.Log(animator.GetFloat("CurrentState"));
+        }
+
 
 
     }
@@ -82,11 +82,11 @@ public class PatrolBehaviour : EnemyBehaviour
                     Debug.Log("Found Closest Target");
                 }
 
-                //else if (distance < distanceToTarget)
-                //{
-                //    animator.SetBool("IsRunning", false);
-                //    animator.SetBool("LookingAround", true);
-                //}
+                else if (distance < distanceToTarget)
+                {
+                    animator.SetBool("IsRunning", false);
+                    animator.SetBool("LookingAround", true);
+                }
             }
 
             return bestTarget;

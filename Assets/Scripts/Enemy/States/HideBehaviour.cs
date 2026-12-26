@@ -1,37 +1,35 @@
 using UnityEngine;
 
-public class EnemyHitState : EnemyState
+public class HideBehaviour : EnemyBehaviour
 {
-    [SerializeField] protected GameObject[] targets;
-    [SerializeField] protected float hitThreshold;
-
-    [SerializeField] protected Animator animator;
+    [SerializeField] private EnemyHealth _health;
+    [SerializeField] private AnimationCurve _healthCurve;
+    [SerializeField] private GameObject[] hideTargets;
 
     public override float Evaluate()
     {
-        if(_health.HealthPercent <= hitThreshold)
-        {
-            return 30f;
-        }
-        else
-        {
-            return 0f;
-        }
+        float _healthPercent = _health.HealthPercent;
+        float healthUtility = _healthCurve.Evaluate(1-_healthPercent);
+        float distance = Vector3.Distance(transform.position, _player.position);
+        float distanceUtility = _utilityCurve.Evaluate(1 - distance / _radius);
+        float utility = healthUtility + distanceUtility;
+       
+            return Mathf.Clamp01(utility);
     }
 
     public override void Execute()
     {
-        animator.SetTrigger("IsHit");
-
-        moveSpeedCoef = 0.8f;
+        moveSpeedCoef = 0.5f;
 
         agent.speed = moveSpeed * moveSpeedCoef;
 
-        Debug.Log("Entered Hit state");
+        Debug.Log("Entered Hide");
 
         Transform bestTarget = FindClosestTarget();
 
         agent.destination = bestTarget.position;
+
+
     }
 
     private Transform FindClosestTarget()
@@ -41,7 +39,7 @@ public class EnemyHitState : EnemyState
             Vector3 currentposition = agent.transform.position;
             float closestDistance = float.MaxValue;
 
-            foreach (GameObject obj in targets)
+            foreach (GameObject obj in hideTargets)
             {
                 Vector3 differenceToTarget = obj.transform.position - currentposition;
                 float distance = differenceToTarget.sqrMagnitude;
@@ -50,7 +48,7 @@ public class EnemyHitState : EnemyState
                 {
                     closestDistance = distance;
                     bestTarget = obj.transform;
-                    Debug.Log("Found Closest Target");
+                    Debug.Log("Found Closest Hide");
                 }
             }
 
@@ -58,3 +56,4 @@ public class EnemyHitState : EnemyState
         }
     }
 }
+
