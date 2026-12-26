@@ -15,5 +15,6 @@ public class PassiveEffectData : ItemData, IPassive
     public void RemoveEffect(PlayerMove player)
     {
         player.ModifySpeed(-_movementSpeedBonus);
+
     }
 }

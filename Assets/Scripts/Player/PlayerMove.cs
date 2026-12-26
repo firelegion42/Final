@@ -36,6 +36,7 @@ public class PlayerMove : MonoBehaviour, IMoveable
     public void ModifySpeed(float modifier)
     {
         _movementSpeed += modifier;
+        Debug.Log("currentMovement=" + _movementSpeed);
     }
 
 }

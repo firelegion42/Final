@@ -28,7 +28,7 @@ public class Controller : GlobalControler
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-
+        
         if (context.performed)
         {
             interact.Interact();

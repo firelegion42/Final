@@ -21,6 +21,7 @@ public class PassiveEffect : MonoBehaviour
         if (item.ItemData is IPassive effect)
         {
             effect.ApplyEffect(player);
+            Debug.Log("EffectiApplied");
         }
     }
 

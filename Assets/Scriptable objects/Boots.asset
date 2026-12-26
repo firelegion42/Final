@@ -16,4 +16,4 @@ MonoBehaviour:
   sizeWidth: 2
   sizeHeight: 2
   sprite: {fileID: -789151108, guid: fe6a87974b1c79a4d9eb5a33dcf21ce5, type: 3}
-  _movementSpeedBonus: 4
+  _movementSpeedBonus: 10

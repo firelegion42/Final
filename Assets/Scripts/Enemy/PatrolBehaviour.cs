@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Assemblies;
+using UnityEngine.InputSystem;
 using VContainer;
 using static UnityEngine.GraphicsBuffer;
 
@@ -11,9 +12,10 @@ public class PatrolBehaviour : EnemyBehaviour
     [SerializeField] private float distanceToTarget;
 
     [Inject]
-    public void Construct(PatrolPoints patrolPoints)
+    public void Construct(PatrolPoints patrolPoints, PlayerInput playerInput)
     {
         targets = patrolPoints.Points;
+        _player = playerInput.transform;
     }
 
 
